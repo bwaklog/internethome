@@ -86,6 +86,7 @@ function replaceWikilinks(root, pages) {
                 const link = document.createElement("a");
                 link.href = `/${destination}`;
                 link.textContent = match[2] || match[1].trim();
+                link.classList.add("wikilink");
                 fragment.append(link);
             }
             lastIndex = WIKILINK_PATTERN.lastIndex;
