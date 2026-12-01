@@ -53,6 +53,7 @@
     --h5-fs: 1.35rem;
     --h6-fs: 1.35rem;
     --style-body-font-mobile: 1rem;
+    --wikilink-preview-font-size: 14px;
 
     --body-font-family: "EB Garamond", Georgia, serif;
     --body-italic-font-family: "EB Garamond", Georgia, serif;
@@ -306,13 +307,14 @@ a {
     background: var(--color-background);
     color: var(--color-text-dim);
     box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 20%);
+    font-size: var(--wikilink-preview-font-size);
     line-height: 1.5;
 }
 
 .wikilink-preview h2 {
     margin: 0 0 0.5rem;
     font-family: var(--heading-font-family);
-    font-size: 1.1rem;
+    font-size: 1.1em;
     font-weight: 600;
 }
 
@@ -340,13 +342,17 @@ sup + sup .footnote-ref::before {
     content: "\2009";
 }
 
-/* .footnote-ref::before {
+.footnote-ref::before {
     content: "[";
 }
 
 .footnote-ref::after {
     content: "]";
-} */
+}
+
+.footnote-ref {
+    font-size: 10px;
+}
 
 .footnotes {
     margin-top: 2em;

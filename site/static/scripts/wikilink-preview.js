@@ -22,6 +22,28 @@ function getSameSiteUrl(link) {
     }
 }
 
+function getFootnotePreview(link) {
+    const hash = link.hash;
+    if (!hash.startsWith("#fn:")) {
+        return null;
+    }
+
+    const footnote = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!footnote) {
+        throw new Error(`Footnote target not found: ${hash}`);
+    }
+
+    const content = document.createDocumentFragment();
+    for (const child of footnote.childNodes) {
+        content.append(child.cloneNode(true));
+    }
+    content.querySelectorAll(".footnote-backref").forEach((backlink) => {
+        backlink.remove();
+    });
+
+    return { content };
+}
+
 function extractPreview(html) {
     const page = new DOMParser().parseFromString(html, "text/html");
     const content = page.querySelector("main.post-content, main");
@@ -97,11 +119,16 @@ function renderPreview(link, preview) {
         return;
     }
 
-    const heading = document.createElement("h2");
-    heading.textContent = preview.title || link.textContent.trim();
-    previewElement.replaceChildren(heading);
+    previewElement.replaceChildren();
+    if (preview.title) {
+        const heading = document.createElement("h2");
+        heading.textContent = preview.title;
+        previewElement.append(heading);
+    }
 
-    if (preview.excerpt) {
+    if (preview.content) {
+        previewElement.append(preview.content);
+    } else if (preview.excerpt) {
         const excerpt = document.createElement("p");
         excerpt.textContent = preview.excerpt;
         previewElement.append(excerpt);
@@ -110,8 +137,9 @@ function renderPreview(link, preview) {
 }
 
 function showPreview(link) {
-    const url = getSameSiteUrl(link);
-    if (!url) {
+    const isFootnote = link.matches("a.footnote-ref");
+    const url = isFootnote ? null : getSameSiteUrl(link);
+    if (!isFootnote && !url) {
         return;
     }
 
@@ -130,7 +158,8 @@ function showPreview(link) {
     previewElement.hidden = false;
     positionPreview(link);
 
-    loadPreview(url)
+    Promise.resolve()
+        .then(() => (isFootnote ? getFootnotePreview(link) : loadPreview(url)))
         .then((preview) => renderPreview(link, preview))
         .catch((error) => {
             if (activeLink !== link) {
@@ -167,7 +196,7 @@ function scheduleClose() {
 }
 
 document.addEventListener("pointerover", (event) => {
-    const link = event.target.closest?.("a.wikilink");
+    const link = event.target.closest?.("a.wikilink, a.footnote-ref");
     if (!link || link.contains(event.relatedTarget)) {
         return;
     }
@@ -185,7 +214,7 @@ document.addEventListener("pointerover", (event) => {
 });
 
 document.addEventListener("pointerout", (event) => {
-    const link = event.target.closest?.("a.wikilink");
+    const link = event.target.closest?.("a.wikilink, a.footnote-ref");
     if (link && !link.contains(event.relatedTarget)) {
         if (pendingLink === link) {
             clearTimeout(openTimer);
@@ -196,7 +225,7 @@ document.addEventListener("pointerout", (event) => {
 });
 
 document.addEventListener("focusin", (event) => {
-    const link = event.target.closest?.("a.wikilink");
+    const link = event.target.closest?.("a.wikilink, a.footnote-ref");
     if (link) {
         clearTimeout(openTimer);
         pendingLink = null;
@@ -205,7 +234,7 @@ document.addEventListener("focusin", (event) => {
 });
 
 document.addEventListener("focusout", (event) => {
-    if (event.target.closest?.("a.wikilink")) {
+    if (event.target.closest?.("a.wikilink, a.footnote-ref")) {
         scheduleClose();
     }
 });
