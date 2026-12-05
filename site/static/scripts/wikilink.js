@@ -21,7 +21,7 @@ function makeCandidates(index) {
     }));
 }
 
-function resolveLink(target, pages) {
+function resolveLink(target, pages, basePath = location.pathname) {
     const normalizedTarget = normalizePath(target.trim());
     if (!normalizedTarget) {
         return null;
@@ -32,7 +32,7 @@ function resolveLink(target, pages) {
         return exact.path;
     }
 
-    const currentPath = normalizePath(location.pathname);
+    const currentPath = normalizePath(basePath);
     const currentDirectory = currentPath.includes("/")
         ? currentPath.slice(0, currentPath.lastIndexOf("/") + 1)
         : "";
@@ -51,7 +51,7 @@ function resolveLink(target, pages) {
     return matchingNames.length === 1 ? matchingNames[0].path : null;
 }
 
-function replaceWikilinks(root, pages) {
+function replaceWikilinks(root, pages, basePath) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     let node;
@@ -78,7 +78,7 @@ function replaceWikilinks(root, pages) {
 
         while ((match = WIKILINK_PATTERN.exec(textNode.nodeValue))) {
             fragment.append(textNode.nodeValue.slice(lastIndex, match.index));
-            const destination = resolveLink(match[1], pages);
+            const destination = resolveLink(match[1], pages, basePath);
 
             if (!destination) {
                 fragment.append(match[0]);
@@ -97,14 +97,29 @@ function replaceWikilinks(root, pages) {
     }
 }
 
+let pagesPromise;
+
+function loadPages() {
+    if (!pagesPromise) {
+        pagesPromise = fetch("/static/index.json").then((response) => {
+            if (!response.ok) {
+                throw new Error(`Unable to load wikilink index (${response.status})`);
+            }
+            return response.json().then(makeCandidates);
+        });
+    }
+    return pagesPromise;
+}
+
+window.initializeWikilinks = async function (root, baseUrl = location.href) {
+    const pages = await loadPages();
+    const basePath = new URL(baseUrl, location.href).pathname;
+    replaceWikilinks(root, pages, basePath);
+};
+
 async function initialize() {
     try {
-        const response = await fetch("/static/index.json");
-        if (!response.ok) {
-            throw new Error(`Unable to load wikilink index (${response.status})`);
-        }
-        const index = await response.json();
-        replaceWikilinks(document.body, makeCandidates(index));
+        await window.initializeWikilinks(document.body);
     } catch (error) {
         console.error("Wikilinks could not be initialized:", error);
     }
