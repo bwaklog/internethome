@@ -1,43 +1,44 @@
 @import url("https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/stackoverflow-light.min.css") (prefers-color-scheme: light);
 @import url("https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/stackoverflow-dark.min.css") (prefers-color-scheme: dark);
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --color-text: #000000;
-        --color-text-dim: #1a1a1a;
-
-        --color-background: #fff;
-        --color-background-dim: #fbfaf97a;
-
-        --inline-code-bg: #ededed;
-
-        --anchor-text: #000000;
-        --anchor-text-decoration: #1f1f1f;
-        --anchor-text-hover: #000000;
-
-        --selection-bg: #e3ae0b;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-text: #fff;
-        --color-text-dim: #fbfaf9f0;
-
-        --color-background: #1e2020;
-        --color-background-dim: #1a1a1a;
-
-        --inline-code-bg: #353636;
-
-        --anchor-text: #fff;
-        --anchor-text-decoration: #fbfaf9;
-        --anchor-text-hover: #fff;
-
-        --selection-bg: #cc9a01;
-    }
-}
+/* @media (prefers-color-scheme: light) { */
+/*     :root {} */
+/* } */
+/**/
+/* NOTE: The dark theme borrows material colours */
+/* @media (prefers-color-scheme: dark) { */
+/*     :root { */
+/*         --color-text: #fff; */
+/*         --color-text-dim: #fbfaf9f0; */
+/**/
+/*         --color-background: #1e2020; */
+/*         --color-background-dim: #1a1a1a; */
+/**/
+/*         --inline-code-bg: #353636; */
+/**/
+/*         --anchor-text: #fff; */
+/*         --anchor-text-decoration: #fbfaf9; */
+/*         --anchor-text-hover: #fff; */
+/**/
+/*         --selection-bg: #cc9a01; */
+/*     } */
+/* } */
 
 :root {
+    --color-text: #000000;
+    --color-text-dim: #1a1a1a;
+
+    --color-background: #fff;
+    --color-background-dim: #fbfaf97a;
+
+    --inline-code-bg: #ededed;
+
+    --anchor-text: #000000;
+    --anchor-text-decoration: #1f1f1f;
+    --anchor-text-hover: #000000;
+
+    --selection-bg: #e3ae0b;
+
     --style-border-radius: 0px;
     --style-border-radius-hover: 0px;
     --style-hover-scale: 1;
@@ -55,11 +56,11 @@
     --style-body-font-mobile: 1rem;
     --wikilink-preview-font-size: 14px;
 
-    --body-font-family: "IM Fell DW Pica", Georgia, serif;
-    --body-italic-font-family: "IM Fell DW Pica", Georgia, serif;
-    /* --heading-font-family: "IM Fell DW Pica", Georgia, serif; */
-    /* --heading-italic-font-family: "IM Fell DW Pica", Georgia, serif; */
-    --blockquote-font-family: "IM Fell DW Pica", Georgia, serif;
+    --body-font-family: Charter, Georgia, serif;
+    --body-italic-font-family: Charter, Georgia, serif;
+    /* --heading-font-family: Charter, Georgia, serif; */
+    /* --heading-italic-font-family: Charter, Georgia, serif; */
+    --blockquote-font-family: Charter, Georgia, serif;
 
     /* --body-font-family: */
     /* ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; */
