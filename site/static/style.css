@@ -1,28 +1,4 @@
-@import url("https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/stackoverflow-light.min.css") (prefers-color-scheme: light);
-@import url("https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/stackoverflow-dark.min.css") (prefers-color-scheme: dark);
-
-/* @media (prefers-color-scheme: light) { */
-/*     :root {} */
-/* } */
-/**/
-/* NOTE: The dark theme borrows material colours */
-/* @media (prefers-color-scheme: dark) { */
-/*     :root { */
-/*         --color-text: #fff; */
-/*         --color-text-dim: #fbfaf9f0; */
-/**/
-/*         --color-background: #1e2020; */
-/*         --color-background-dim: #1a1a1a; */
-/**/
-/*         --inline-code-bg: #353636; */
-/**/
-/*         --anchor-text: #fff; */
-/*         --anchor-text-decoration: #fbfaf9; */
-/*         --anchor-text-hover: #fff; */
-/**/
-/*         --selection-bg: #cc9a01; */
-/*     } */
-/* } */
+@import url("https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/stackoverflow-dark.min.css");
 
 :root {
     --color-text: #000000;
@@ -56,48 +32,36 @@
     --style-body-font-mobile: 1rem;
     --wikilink-preview-font-size: 14px;
 
-    --body-font-family: Charter, Georgia, serif;
-    --body-italic-font-family: Charter, Georgia, serif;
-    /* --heading-font-family: Charter, Georgia, serif; */
-    /* --heading-italic-font-family: Charter, Georgia, serif; */
-    --blockquote-font-family: Charter, Georgia, serif;
+    --serif: "Literata", Charter, Georgia, serif;
+    --sans-serif: ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    --cursive: "Gaegu", "Shantell Sans", 'Comic Sans', var(--sans-serif);
+    /* default "cursive" looks horrible*/
+    --monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-    /* --body-font-family: */
-    /* ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; */
-    /* --body-italic-font-family: */
-    /* ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; */
-    --heading-font-family:
-        ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
-    --heading-italic-font-family:
-        ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
-    /* --blockquote-font-family: */
-    /* ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; */
-
-    /* --mono-font-family: "JetBrains Mono", monospace; */
-    --mono-font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --body-font-family: var(--serif);
+    --body-italic-font-family: var(--body-font-family);
+    --blockquote-font-family: var(--body-font-family);
+    --heading-font-family: var(--sans-serif);
+    --heading-italic-font-family: var(--style-heading-font);
+    --mono-font-family: var(--monospace);
 
     --animation-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-:root {
-    /*font-family: "EbGaramond", sans-serif;*/
     font-family: var(--body-font-family);
 }
 
 /* text selection colour */
-*::selection {
-    background-color: color-mix(in srgb, var(--selection-bg) 30%, transparent);
-}
+/* *::selection { */
+/*     background-color: color-mix(in srgb, var(--selection-bg) 30%, transparent); */
+/* } */
 
 i,
 em {
     font-family: var(--body-italic-font-family);
-    font-style: italic;
 }
 
 strong,
 b {
-    font-weight: 650;
+    font-weight: 700;
     color: var(--color-text);
 }
 
@@ -123,9 +87,9 @@ body {
     padding: 1rem 20px;
 
     /* global body font related */
-    font-weight: 400;
-    font-size: var(--style-body-font);
+    font-weight: 460;
     font-family: var(--body-font-family);
+    font-size: var(--style-body-font);
     font-size-adjust: ex-height 0.53;
     -webkit-text-size-adjust: 100%;
     line-height: 1.7rem;
@@ -246,7 +210,7 @@ h5,
 h6 {
     /* font-size: var(--style-heading-font); */
     font-family: var(--heading-font-family);
-    font-weight: 500;
+    /* font-weight: 550; */
     color: var(--color-text);
     line-height: 1.2;
     margin-bottom: 0;
@@ -276,7 +240,7 @@ h6>em {
     font-family: var(--heading-italic-font-family);
     font-style: italic;
     font-weight: 450;
-    color: var(--color-primary);
+    color: var(--color-text);
     line-height: 1.2;
 }
 
@@ -390,8 +354,8 @@ nav>.navigations>.header-element-author {
 
 ul,
 ol {
-    margin: 0 0 0 1.25em;
-    padding: 0;
+    margin: 0;
+    padding-inline-start: 1.25em;
 }
 
 ul {
@@ -401,9 +365,6 @@ ul {
 /* checkbox input style, the SSG adds a list marker for some reason */
 li:has(> input[type="checkbox"]) {
     list-style: none;
-
-    /*flushed check list*/
-    margin-left: none;
 
     &::marker {
         content: "";
@@ -445,12 +406,13 @@ li:has(> input[type="checkbox"]) {
 
 /* Outermost checklist: flush left, no bullets */
 :not(li)>ul:has(> li > input[type="checkbox"]) {
-    margin-left: 0;
+    padding-inline-start: 0;
     list-style: none;
 }
 
 li:has(> input[type="checkbox"])>ul {
-    margin-left: 1.75em;
+    margin-inline-start: 1.75em;
+    padding-inline-start: 0;
     /* checkbox width 1.35em + its right margin 0.4em */
 }
 
@@ -538,7 +500,7 @@ ul:has(.post-list-element) {
 .post-list-title:visited {
     color: var(--color-text);
     /* font-family: var(--heading-font-family); */
-    font-weight: 450;
+    font-weight: 500;
     font-size: var(--style-body-font);
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -599,15 +561,14 @@ pre code {
     padding-bottom: 1rem;
     padding-left: 1rem;
     padding-right: 1rem;
-    margin-inline: 10px;
 }
 
 pre>code {
     display: block;
     text-indent: 0;
     white-space: pre;
-    background-color: var(--color-background);
-    color: var(--color-text);
+    /* background-color: var(--color-background); */
+    /* color: var(--color-text); */
 }
 
 pre code b,
@@ -631,7 +592,7 @@ pre code strong {
 }
 
 pre code.hljs {
-    background-color: var(--color-background);
+    /* background-color: var(--color-background); */
     font-weight: inherit;
 }
 
@@ -645,7 +606,7 @@ h3>code,
 h4>code,
 a>code {
     font-family: JuliaMono, monospace;
-    color: var(--color-heading);
+    color: var(--color-text);
     background-color: var(--inline-code-bg);
     word-wrap: break-word;
     /*font-size: inherit;*/
@@ -709,7 +670,6 @@ a>code {
     object-fit: contain;
 }
 
-/* Mobile */
 @media (max-width: 700px) {
     .post-content {
         grid-template-columns: minmax(0, 1fr);
@@ -717,41 +677,6 @@ a>code {
 
     .post-content>* {
         grid-column: 1;
-        width: 100%;
-    }
-
-    .post-content img {
-        width: 100%;
-        max-width: 100%;
-        margin-inline: 0;
-    }
-
-    .image-grid {
-        column-count: 1;
-    }
-
-    .post-content {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .post-content>* {
-        grid-column: 1;
-    }
-
-    .post-content>figure,
-    .post-content>img,
-    .post-content>p:has(> img),
-    .post-content>.image-grid,
-    .post-content>.video-container,
-    .post-content>.video-container-1610 {
-        grid-column: 1;
-        width: 100%;
-    }
-
-    .post-content img {
-        width: 100%;
-        max-width: 100%;
-        margin-inline: 0;
     }
 
     .image-grid {
